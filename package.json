@@ -6,16 +6,16 @@
   "scripts": {
     "preserver": "node scripts/kill-port.js",
     "server": "node api/server.js",
-    "dev": "vite",
-    "dev:api": "node api/server.js",
-    "dev:full": "concurrently \"npm run dev\" \"npm run dev:api\"",
-    "build": "tsc && vite build",
+    "dev": "node init && vite",
+    "dev:api": "node init && node api/server.js",
+    "dev:full": "node init && concurrently \"npm run dev\" \"npm run dev:api\"",
+    "build": "node init && tsc && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "seed": "node seed-data.js",
     "vercel-build": "npm run build",
-    "start": "node api/server.js",
+    "start": "node init && node api/server.js",
     "seed:admin": "node scripts/seed-admin.js"
   },
   "dependencies": {
